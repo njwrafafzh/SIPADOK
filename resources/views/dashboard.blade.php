@@ -929,109 +929,6 @@
                     </div>
                 </section>
 
-                {{-- PANDUAN --}}
-                <aside id="panduan" class="space-y-4">
-
-                    <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-                        <div class="mb-4 flex items-center gap-2">
-                            <svg class="h-5 w-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 21 20H3L12 3Z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3h.01"/>
-                            </svg>
-
-                            <h2 class="text-sm font-bold text-slate-800">
-                                Panduan Ringkas Pengarsipan
-                            </h2>
-                        </div>
-
-                        <div class="space-y-3">
-                            <div class="rounded-lg border border-emerald-100 bg-emerald-50/70 p-3">
-                                <p class="text-xs font-bold text-emerald-800">1. Format Dokumen</p>
-                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
-                                    File yang diunggah harus menggunakan format PDF.
-                                </p>
-                            </div>
-
-                            <div class="rounded-xl border border-sky-100 bg-sky-50/70 p-3">
-                                <p class="text-xs font-bold text-sky-800">2. Ukuran Berkas</p>
-                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
-                                    Perhatikan batas ukuran file pada kategori yang dipilih.
-                                </p>
-                            </div>
-
-                            <div class="rounded-lg border border-amber-100 bg-amber-50/70 p-3">
-                                <p class="text-xs font-bold text-amber-800">3. Proses Verifikasi</p>
-                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
-                                    Dokumen baru berstatus Menunggu hingga disetujui Admin.
-                                </p>
-                            </div>
-                        </div>
-
-                        <a href="{{ route('documents.create') }}"
-                           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-700 px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-sky-800">
-                            Mulai Unggah Dokumen
-                        </a>
-                    </div>
-
-                    {{-- LINK SERTIFIKAT AKREDITASI KHUSUS USER NON-ADMIN --}}
-@if (!$isAdmin)
-    <div class="mb-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-        <h3 class="text-sm font-bold text-slate-800">
-            Peraturan JDIH
-        </h3>
-
-        <p class="mt-2 text-xs leading-5 text-slate-500">
-            Akses dokumen peraturan kampus melalui JDIH.
-        </p>
-
-        <a href="https://jdih.uinssc.ac.id/dokumen/peraturan"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700">
-            Buka Peraturan JDIH →
-        </a>
-    </div>
-
-    <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-        <h3 class="text-sm font-bold text-slate-800">
-            Sertifikat Akreditasi Program Studi
-        </h3>
-
-        <p class="mt-2 text-xs leading-5 text-slate-500">
-            Lihat informasi dan sertifikat akreditasi program studi melalui situs resmi universitas.
-        </p>
-
-        <a href="https://uinssc.ac.id/akreditasi-prodi"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700">
-            Lihat Sertifikat Akreditasi →
-        </a>
-    </div>
-@endif
-
-                    <div class="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-sky-800">
-                            Helpdesk Arsip
-                        </p>
-
-                        <h3 class="mt-2 text-sm font-bold text-slate-800">
-                            Butuh bantuan?
-                        </h3>
-
-                        <p class="mt-1 text-xs leading-5 text-slate-600">
-                            Hubungi pengelola sistem jika ada kendala pada unggahan atau proses verifikasi.
-                        </p>
-
-                        <div class="mt-4 border-t border-sky-100 pt-3">
-                            <p class="text-[10px] leading-5 text-slate-500">
-                                Silakan hubungi Admin kampus melalui saluran bantuan resmi yang tersedia.
-                            </p>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-
             {{-- DOKUMEN KHUSUS ADMIN --}}
             @if ($isAdmin)
                 <section class="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
@@ -1149,6 +1046,109 @@
                     @endif
                 </section>
             @endif
+
+                {{-- PANDUAN --}}
+                <aside id="panduan" class="space-y-4">
+
+                    <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                        <div class="mb-4 flex items-center gap-2">
+                            <svg class="h-5 w-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 21 20H3L12 3Z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3h.01"/>
+                            </svg>
+
+                            <h2 class="text-sm font-bold text-slate-800">
+                                Panduan Ringkas Pengarsipan
+                            </h2>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="rounded-lg border border-emerald-100 bg-emerald-50/70 p-3">
+                                <p class="text-xs font-bold text-emerald-800">1. Format Dokumen</p>
+                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
+                                    File yang diunggah harus menggunakan format PDF.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl border border-sky-100 bg-sky-50/70 p-3">
+                                <p class="text-xs font-bold text-sky-800">2. Ukuran Berkas</p>
+                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
+                                    Perhatikan batas ukuran file pada kategori yang dipilih.
+                                </p>
+                            </div>
+
+                            <div class="rounded-lg border border-amber-100 bg-amber-50/70 p-3">
+                                <p class="text-xs font-bold text-amber-800">3. Proses Verifikasi</p>
+                                <p class="mt-1 text-[11px] leading-5 text-slate-600">
+                                    Dokumen baru berstatus Menunggu hingga disetujui Admin.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="{{ route('documents.create') }}"
+                           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-700 px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-sky-800">
+                            Mulai Unggah Dokumen
+                        </a>
+                    </div>
+
+                    {{-- LINK SERTIFIKAT AKREDITASI KHUSUS USER NON-ADMIN --}}
+@if (!$isAdmin)
+    <div class="mb-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+        <h3 class="text-sm font-bold text-slate-800">
+            Peraturan JDIH
+        </h3>
+
+        <p class="mt-2 text-xs leading-5 text-slate-500">
+            Akses dokumen peraturan kampus melalui JDIH.
+        </p>
+
+        <a href="https://jdih.uinssc.ac.id/dokumen/peraturan"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700">
+            Buka Peraturan JDIH →
+        </a>
+    </div>
+
+    <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+        <h3 class="text-sm font-bold text-slate-800">
+            Sertifikat Akreditasi Program Studi
+        </h3>
+
+        <p class="mt-2 text-xs leading-5 text-slate-500">
+            Lihat informasi dan sertifikat akreditasi program studi melalui situs resmi universitas.
+        </p>
+
+        <a href="https://uinssc.ac.id/akreditasi-prodi"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700">
+            Lihat Sertifikat Akreditasi →
+        </a>
+    </div>
+@endif
+
+                    <div class="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-sky-800">
+                            Helpdesk Arsip
+                        </p>
+
+                        <h3 class="mt-2 text-sm font-bold text-slate-800">
+                            Butuh bantuan?
+                        </h3>
+
+                        <p class="mt-1 text-xs leading-5 text-slate-600">
+                            Hubungi pengelola sistem jika ada kendala pada unggahan atau proses verifikasi.
+                        </p>
+
+                        <div class="mt-4 border-t border-sky-100 pt-3">
+                            <p class="text-[10px] leading-5 text-slate-500">
+                                Silakan hubungi Admin kampus melalui saluran bantuan resmi yang tersedia.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
 
             {{-- AKTIVITAS ADMIN --}}
             @if ($isAdmin)

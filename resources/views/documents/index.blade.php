@@ -126,7 +126,7 @@
                            value="{{ request('search') }}"
                            autocomplete="off"
                            placeholder="Cari nomor surat, perihal, tanggal surat, atau tujuan surat..."
-                           class="w-full rounded-lg border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-blue-200">
+                           class="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-blue-500 focus:ring-blue-200">
                 </div>
 
                 <div>
@@ -136,7 +136,7 @@
 
                     <select name="category_id"
                             id="category_id"
-                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 focus:border-blue-500 focus:ring-blue-500">
+                            class="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-blue-500 focus:ring-blue-200">
                         <option value="">Semua Kategori</option>
 
                         @foreach ($categories as $category)
@@ -164,7 +164,7 @@
                         Subkategori
                     </label>
                     <select name="subcategory" id="subcategory"
-                            class="w-full rounded-lg border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-blue-200">
+                            class="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-blue-500 focus:ring-blue-200">
                         <option value="">Semua Subkategori</option>
                         @foreach ($subcategories as $subcategory)
                             <option value="{{ $subcategory }}" @selected(request('subcategory') === $subcategory)>{{ $subcategory }}</option>
@@ -179,7 +179,7 @@
                         </label>
                         <select name="status"
                                 id="status"
-                                class="w-full rounded-lg border-slate-200 bg-slate-50 py-2.5 text-sm focus:border-blue-500 focus:ring-blue-200">
+                                class="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-blue-500 focus:ring-blue-200">
                             <option value="">Semua Status</option>
                             <option value="pending" @selected(request('status') === 'pending')>Pending</option>
                             <option value="approved" @selected(request('status') === 'approved')>Disetujui</option>
@@ -191,7 +191,7 @@
                 <div class="flex items-end">
                     <button type="button"
                             id="reset-document-filters"
-                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">
+                            class="h-11 w-full rounded-lg border border-sky-700 bg-sky-700 px-4 text-xs font-semibold text-white transition hover:border-sky-800 hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2">
                         Reset Filter
                     </button>
                 </div>
