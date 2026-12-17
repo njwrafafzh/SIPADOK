@@ -191,7 +191,7 @@
                 <div class="flex items-end">
                     <button type="button"
                             id="reset-document-filters"
-                            class="h-11 w-full rounded-lg border border-sky-700 bg-sky-700 px-4 text-xs font-semibold text-white transition hover:border-sky-800 hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2">
+                            class="inline-flex w-full items-center justify-center rounded-lg border border-sky-700 bg-sky-700 px-4 py-3 text-xs font-semibold text-white transition hover:border-sky-800 hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2">
                         Reset Filter
                     </button>
                 </div>
