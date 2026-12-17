@@ -13,6 +13,7 @@ class PendingDocumentUploadedNotification extends Notification
         private int $documentId,
         private string $documentTitle,
         private string $uploaderName,
+        private bool $isResubmission = false,
     ) {}
 
     public function via(object $notifiable): array
@@ -23,8 +24,8 @@ class PendingDocumentUploadedNotification extends Notification
     public function toDatabase(object $notifiable): array
     {
         return [
-            'title' => 'Dokumen baru menunggu verifikasi',
-            'message' => $this->uploaderName.' mengunggah dokumen "'.$this->documentTitle.'". Silakan periksa di Manajemen & Verifikasi.',
+            'title' => $this->isResubmission ? 'Revisi dokumen menunggu verifikasi' : 'Dokumen baru menunggu verifikasi',
+            'message' => $this->uploaderName.($this->isResubmission ? ' mengirim ulang revisi dokumen "' : ' mengunggah dokumen "').$this->documentTitle.'". Silakan periksa di Manajemen & Verifikasi.',
             'document_id' => $this->documentId,
             'target' => 'documents.show',
         ];

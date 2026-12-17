@@ -605,7 +605,17 @@
                                                 @php
                                                     $canManageDocument = Auth::user()->role === 'admin'
                                                         || ($isFacultyAdmin && $document->canBeManagedByFacultyAdmin(Auth::user()));
+                                                    $canResubmitRejectedDocument = Auth::user()->role !== 'admin'
+                                                        && (int) $document->user_id === (int) Auth::id()
+                                                        && $document->status === 'rejected';
                                                 @endphp
+                                                @if ($canResubmitRejectedDocument)
+                                                    <a href="{{ route('documents.edit', $document) }}"
+                                                       class="inline-flex items-center rounded-lg bg-sky-700 px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-sky-800"
+                                                       title="Perbaiki dan kirim ulang untuk review">
+                                                        Revisi &amp; Kirim Ulang
+                                                    </a>
+                                                @endif
                                                 @if ($canManageDocument)
                                                     <a href="{{ route('documents.edit', $document) }}"
                                                        title="Edit"

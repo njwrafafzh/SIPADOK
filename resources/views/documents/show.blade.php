@@ -408,6 +408,15 @@
                         </form>
                     @endif
 
+                    @if ($user && $user->role !== 'admin' && (int) $document->user_id === (int) $user->id && $document->status === 'rejected')
+                        <a
+                            href="{{ route('documents.edit', $document) }}"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-sky-800"
+                        >
+                            Revisi dan Kirim Ulang
+                        </a>
+                    @endif
+
                     <a
                         href="{{ route('documents.index') }}"
                         class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100"

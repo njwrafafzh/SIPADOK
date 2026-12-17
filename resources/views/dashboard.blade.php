@@ -711,10 +711,10 @@
             @endif
 
             {{-- DAFTAR DOKUMEN DAN PANDUAN --}}
-            <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
+            <div class="grid grid-cols-1 items-start gap-5">
 
                 {{-- DAFTAR DOKUMEN --}}
-                <section class="min-w-0 overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)] xl:col-span-2">
+                <section class="min-w-0 overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
 
                     <div class="flex flex-col justify-between gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center">
                         <div>

@@ -319,6 +319,9 @@ class DocumentController extends Controller
     {
         $this->authorizeDocumentManagement($document);
         $isFacultyAdmin = Auth::user()->role === 'admin_fakultas';
+        $isRejectedResubmission = Auth::user()->role !== 'admin'
+            && (int) $document->user_id === (int) Auth::id()
+            && $document->status === 'rejected';
 
         $categories = Category::whereIn('name', $isFacultyAdmin ? ['Biasa'] : [
             'Biasa',
@@ -335,7 +338,8 @@ class DocumentController extends Controller
             'categories',
             'subcategories',
             'faculties',
-            'isFacultyAdmin'
+            'isFacultyAdmin',
+            'isRejectedResubmission'
         ));
     }
 
@@ -346,6 +350,9 @@ class DocumentController extends Controller
     {
         $this->authorizeDocumentManagement($document);
         $user = Auth::user();
+        $isRejectedResubmission = $user->role !== 'admin'
+            && (int) $document->user_id === (int) $user->id
+            && $document->status === 'rejected';
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -355,7 +362,7 @@ class DocumentController extends Controller
                 : ['required', 'exists:categories,id'],
             'subcategory' => ['nullable', 'string', Rule::exists('subcategories', 'name')],
             'physical_location' => ['nullable', 'string', 'max:255'],
-            'file' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
+            'file' => [$isRejectedResubmission ? 'required' : 'nullable', 'file', 'mimes:pdf', 'max:20480'],
             'letter_number' => ['nullable', 'string', 'max:255'],
             'letter_date' => ['nullable', 'date'],
             'letter_recipient' => ['nullable', 'string', 'max:255'],
@@ -397,12 +404,17 @@ class DocumentController extends Controller
         }
 
         try {
-            DB::transaction(function () use ($document, $validated) {
+            DB::transaction(function () use ($document, $validated, $isRejectedResubmission) {
+                if ($isRejectedResubmission) {
+                    $validated['status'] = 'pending';
+                    $validated['rejection_reason'] = null;
+                }
+
                 $document->update($validated);
 
                 $this->logActivity(
-                    'Edit dokumen',
-                    'Memperbarui dokumen: ' . $document->title
+                    $isRejectedResubmission ? 'Kirim ulang revisi dokumen' : 'Edit dokumen',
+                    ($isRejectedResubmission ? 'Mengirim ulang dokumen untuk review: ' : 'Memperbarui dokumen: ') . $document->title
                 );
             });
         } catch (\Throwable $e) {
@@ -417,9 +429,30 @@ class DocumentController extends Controller
             Storage::disk($oldDisk)->delete($oldPath);
         }
 
+        if ($isRejectedResubmission) {
+            try {
+                User::where('role', 'admin')->get()->each(function (User $admin) use ($document, $user) {
+                    try {
+                        $admin->notify(new PendingDocumentUploadedNotification(
+                            $document->id,
+                            $document->title,
+                            $user->name,
+                            true,
+                        ));
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
+                });
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
         return redirect()
             ->route('documents.index')
-            ->with('success', 'Dokumen berhasil diperbarui.');
+            ->with('success', $isRejectedResubmission
+                ? 'Revisi berhasil dikirim ulang dan berstatus Menunggu Review.'
+                : 'Dokumen berhasil diperbarui.');
     }
 
     /**
@@ -742,7 +775,7 @@ class DocumentController extends Controller
 
         if (
             (int) $document->user_id === (int) $user->id &&
-            $document->status === 'pending'
+            in_array($document->status, ['pending', 'rejected'], true)
         ) {
             return;
         }

@@ -19,12 +19,22 @@
                 <div class="p-6">
 
                     <h3 class="text-2xl font-bold text-gray-800 mb-2">
-                        Edit Dokumen
+                        {{ $isRejectedResubmission ? 'Revisi dan Kirim Ulang Dokumen' : 'Edit Dokumen' }}
                     </h3>
 
                     <p class="text-sm text-gray-500 mb-6">
-                        Ubah informasi dokumen atau ganti file PDF.
+                        @if ($isRejectedResubmission)
+                            Perbaiki informasi sesuai alasan penolakan dan unggah PDF yang sudah diperbaiki. Dokumen akan kembali menunggu review.
+                        @else
+                            Ubah informasi dokumen atau ganti file PDF.
+                        @endif
                     </p>
+
+                    @if ($isRejectedResubmission && filled($document->rejection_reason))
+                        <div class="mb-6 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+                            <span class="font-semibold">Alasan dokumen ditolak:</span> {{ $document->rejection_reason }}
+                        </div>
+                    @endif
 
                     {{-- Error --}}
                     @if ($errors->any())
@@ -243,7 +253,7 @@
                                 for="file"
                                 class="block text-sm font-medium text-gray-700 mb-2"
                             >
-                                Ganti File PDF
+                                {{ $isRejectedResubmission ? 'Unggah PDF hasil revisi *' : 'Ganti File PDF' }}
                             </label>
 
                             <input
@@ -251,6 +261,7 @@
                                 id="file"
                                 name="file"
                                 accept="application/pdf,.pdf"
+                                {{ $isRejectedResubmission ? 'required' : '' }}
                                 class="w-full border border-gray-300 rounded-lg p-2"
                             >
 
@@ -258,8 +269,11 @@
                                 id="file-info"
                                 class="text-sm text-gray-500 mt-2"
                             >
-                                File baru bersifat opsional. Jika tidak dipilih,
-                                file lama tetap digunakan.
+                                @if ($isRejectedResubmission)
+                                    Wajib unggah file PDF yang sudah diperbaiki (maksimal 20 MB).
+                                @else
+                                    File baru bersifat opsional. Jika tidak dipilih, file lama tetap digunakan.
+                                @endif
                             </p>
 
                             @error('file')
@@ -279,7 +293,7 @@
                                 type="submit"
                                 class="px-5 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
                             >
-                                Simpan Perubahan
+                                {{ $isRejectedResubmission ? 'Kirim Ulang untuk Review' : 'Simpan Perubahan' }}
                             </button>
 
                             <a
