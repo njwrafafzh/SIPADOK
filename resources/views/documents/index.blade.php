@@ -523,7 +523,7 @@
                                                             @csrf
                                                             @method('PATCH')
                                                             <input type="hidden" name="status" value="rejected">
-                                                            <input type="hidden" name="rejection_reason" id="rejection_reason_{{ $document->id }}">
+                                                            <input type="hidden" name="reason" id="rejection_reason_{{ $document->id }}">
 
                                                             <button type="submit"
                                                                     class="w-full rounded-lg bg-rose-600 px-3 py-2 text-[10px] font-bold text-white transition hover:bg-rose-700">
