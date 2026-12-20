@@ -218,7 +218,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m5 10V5m5 14v-7m5 7V3"/>
                         </svg>
 
-                        Log Audit &amp; Laporan
+                        Log Aktivitas
                     </a>
 
                 @endif

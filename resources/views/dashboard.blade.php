@@ -281,7 +281,7 @@
                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m5 10V5m5 14v-7m5 7V3"/>
                         </svg>
-                        Log Audit &amp; Laporan
+                        Log Aktivitas
                     </a>
 
                 @endif
@@ -424,7 +424,7 @@
                     <a href="{{ route('categories.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-2.5 py-2 text-[11px] font-semibold transition {{ request()->routeIs('categories.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Kategori</a>
                     <a href="{{ route('users.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-2.5 py-2 text-[11px] font-semibold transition {{ request()->routeIs('users.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Manajemen User</a>
                     <a href="{{ route('access-requests.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-2.5 py-2 text-[11px] font-semibold transition {{ request()->routeIs('access-requests.index') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Permintaan Akses</a>
-                    <a href="{{ route('activity_logs.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-2.5 py-2 text-[11px] font-semibold transition {{ request()->routeIs('activity_logs.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Log Audit</a>
+                    <a href="{{ route('activity_logs.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-2.5 py-2 text-[11px] font-semibold transition {{ request()->routeIs('activity_logs.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Log Aktivitas</a>
                 </nav>
             @endif
         </header>
@@ -448,7 +448,7 @@
                 <a href="{{ route('categories.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-3.5 py-2 text-xs font-semibold transition {{ request()->routeIs('categories.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Kategori</a>
                 <a href="{{ route('users.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-3.5 py-2 text-xs font-semibold transition {{ request()->routeIs('users.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Manajemen User</a>
                 <a href="{{ route('access-requests.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-3.5 py-2 text-xs font-semibold transition {{ request()->routeIs('access-requests.index') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Permintaan Akses</a>
-                <a href="{{ route('activity_logs.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-3.5 py-2 text-xs font-semibold transition {{ request()->routeIs('activity_logs.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Log Audit</a>
+                <a href="{{ route('activity_logs.index') }}" class="inline-flex shrink-0 items-center border-b-2 border-b-transparent px-3.5 py-2 text-xs font-semibold transition {{ request()->routeIs('activity_logs.*') ? '!border-b-sky-600 text-sky-800' : 'text-slate-600 hover:border-b-transparent hover:text-sky-800' }}">Log Aktivitas</a>
                 </div>
             </nav>
         @endif
