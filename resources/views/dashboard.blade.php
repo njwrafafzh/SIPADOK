@@ -1186,7 +1186,7 @@
                                     @foreach ($recentActivities as $activity)
                                         <tr class="transition hover:bg-sky-50/60">
                                             <td class="whitespace-nowrap px-5 py-4 text-xs text-slate-500">
-                                                {{ $activity->created_at->format('d/m/Y H:i') }}
+                                                {{ $activity->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB
                                             </td>
 
                                             <td class="whitespace-nowrap px-5 py-4">

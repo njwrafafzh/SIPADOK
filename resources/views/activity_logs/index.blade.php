@@ -223,11 +223,11 @@
                                         {{-- Waktu --}}
                                         <td class="whitespace-nowrap px-5 py-4 text-sm text-gray-600">
                                             <div class="font-medium text-gray-700">
-                                                {{ $log->created_at->format('d/m/Y') }}
+                                                {{ $log->created_at->timezone('Asia/Jakarta')->format('d/m/Y') }}
                                             </div>
 
                                             <div class="text-xs text-gray-400">
-                                                {{ $log->created_at->format('H:i:s') }}
+                                                {{ $log->created_at->timezone('Asia/Jakarta')->format('H:i:s') }} WIB
                                             </div>
                                         </td>
 
